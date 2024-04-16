@@ -1,3 +1,5 @@
+const Ticket = require("../src/models/Ticket");
+const User = require("../src/models/User")
 
 const isEmailValid = async(email = '') => {
  //Verificar si el correo existe 
@@ -11,13 +13,23 @@ const isEmailValid = async(email = '') => {
 }
 
 const isUserById = async(id) => {
-    //Verificar si el correo existe 
+    //Verificar si el usuario existe 
     const existingUser = await User.findById(id);
-     console.log( 'existingUser' +existingUser)
+   
     if ( !existingUser){
     throw new Error (`el id no existe :${id}`);
     }
    }
+   
+   const isTicketById = async(id) => {
+    //Verificar si el ticket existe 
+    const existingTicket = await Ticket.findById(id);
+   
+    if ( !existingTicket){
+    throw new Error (`el id no existe :${id}`);
+    }
+   }
    module.exports ={
-    isUserById
+    isUserById,
+    isTicketById
    }
